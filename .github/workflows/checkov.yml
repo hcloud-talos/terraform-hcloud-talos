@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Checkov GitHub Action
-        uses: bridgecrewio/checkov-action@6af769058023f4615614ef5304e7c909e8937bda # v12.3148.0
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
         with:
           # This will add both a CLI output to the console and create a results.sarif file
           output_format: cli,sarif
