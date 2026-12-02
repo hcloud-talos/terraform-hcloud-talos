@@ -3,3 +3,6 @@
 .cache/
 kubeconfig
 talosconfig
+
+# Not pinned: the example tracks the latest provider versions allowed by the module
+.terraform.lock.hcl
