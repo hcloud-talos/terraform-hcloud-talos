@@ -1,1 +1,6 @@
 !.demo/
+
+# Vendored Yarn PnP runtime: minified bundles flood rg --hidden output
+.github/commitlint/.yarn/
+.github/commitlint/.pnp.cjs
+.github/commitlint/.pnp.loader.mjs
