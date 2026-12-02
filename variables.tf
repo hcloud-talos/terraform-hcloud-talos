@@ -5,6 +5,34 @@ variable "hcloud_token" {
   sensitive   = true
 }
 
+variable "hcloud_poll_interval" {
+  type        = string
+  default     = null
+  description = <<EOF
+    Optional. Interval in which the Hetzner Cloud provider polls running actions, for example `2s`.
+    Defaults to the provider default (`500ms`). Increase it if you hit Hetzner API rate limits.
+  EOF
+
+  validation {
+    condition     = var.hcloud_poll_interval == null ? true : can(regex("^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$", var.hcloud_poll_interval))
+    error_message = "hcloud_poll_interval must be a duration such as 500ms, 2s, or 1m."
+  }
+}
+
+variable "hcloud_poll_function" {
+  type        = string
+  default     = null
+  description = <<EOF
+    Optional. Polling function of the Hetzner Cloud provider: `constant` or `exponential`.
+    Defaults to the provider default (`exponential`).
+  EOF
+
+  validation {
+    condition     = var.hcloud_poll_function == null ? true : contains(["constant", "exponential"], var.hcloud_poll_function)
+    error_message = "hcloud_poll_function must be constant or exponential."
+  }
+}
+
 variable "cluster_name" {
   type        = string
   description = "The name of the cluster."

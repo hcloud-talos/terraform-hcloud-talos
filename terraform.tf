@@ -35,7 +35,9 @@ terraform {
 }
 
 provider "hcloud" {
-  token = var.hcloud_token
+  token         = var.hcloud_token
+  poll_interval = var.hcloud_poll_interval
+  poll_function = var.hcloud_poll_function
 }
 
 provider "helm" {
