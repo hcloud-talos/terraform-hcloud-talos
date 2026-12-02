@@ -92,37 +92,37 @@ signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/rel
 repository_ids = { repository = "1404951382" }
 
 [[tools.packer]]
-version = "1.16.1"
+version = "1.16.3"
 backend = "aqua:hashicorp/packer"
-specifiers = ["1.16.1"]
+specifiers = ["1.16.3"]
 
 [tools.packer."platforms.linux-arm64"]
-checksum = "sha256:4784ac0b9228a61f3ecb3861dbf0bf9ebeab6ddb0f5a10466126b8daa5db0de5"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_linux_arm64.zip"
+checksum = "sha256:47f27ba2f2b313fc259e549d6bf9512b8f2a10fda9fdf4abd6aff8f267e7a032"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_arm64.zip"
 
 [tools.packer."platforms.linux-arm64-musl"]
-checksum = "sha256:4784ac0b9228a61f3ecb3861dbf0bf9ebeab6ddb0f5a10466126b8daa5db0de5"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_linux_arm64.zip"
+checksum = "sha256:47f27ba2f2b313fc259e549d6bf9512b8f2a10fda9fdf4abd6aff8f267e7a032"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_arm64.zip"
 
 [tools.packer."platforms.linux-x64"]
-checksum = "sha256:af38a9e93e4ed1b9ca68206ae969c64c300c82a3dde46a780dfa629f0867f651"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_linux_amd64.zip"
+checksum = "sha256:9d625866a239583652e6ea210234abfd6416a27459cd482e5a03a845b9726d6c"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_amd64.zip"
 
 [tools.packer."platforms.linux-x64-musl"]
-checksum = "sha256:af38a9e93e4ed1b9ca68206ae969c64c300c82a3dde46a780dfa629f0867f651"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_linux_amd64.zip"
+checksum = "sha256:9d625866a239583652e6ea210234abfd6416a27459cd482e5a03a845b9726d6c"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_amd64.zip"
 
 [tools.packer."platforms.macos-arm64"]
-checksum = "sha256:c45cb1f851971e8a340c4a36434273cf2c8ef0cc7f5b3ac65588a3539b1df424"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_darwin_arm64.zip"
+checksum = "sha256:ff6184d8c9c633c177d6b6e96965cf735fdfb797d9401d14ab0d7644850a2e08"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_darwin_arm64.zip"
 
 [tools.packer."platforms.macos-x64"]
-checksum = "sha256:e3655fb154e718526c3bcaacf327e6247e55945d2fefd59f84f535750f7ef5c4"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_darwin_amd64.zip"
+checksum = "sha256:b524e8aba9083ecc1945a9c1de28846e141caad36dca8ee6700b24d3bac580b3"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_darwin_amd64.zip"
 
 [tools.packer."platforms.windows-x64"]
-checksum = "sha256:48e9b25ecf807959a1dcb9aa9b074e6fcd08c7b7ed89803538647c5873dbc95b"
-url = "https://releases.hashicorp.com/packer/1.16.1/packer_1.16.1_windows_amd64.zip"
+checksum = "sha256:257bb1af9ff9771aaa5542ee764c439d0983b6e28d6ae2f6e0e3b586489bc108"
+url = "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_windows_amd64.zip"
 
 [[tools.shellcheck]]
 version = "0.11.0"
