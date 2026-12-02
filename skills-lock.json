@@ -1,125 +1,150 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
+    "claude-md-improver": {
+      "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
+      "sourceType": "github",
+      "skillPath": "skills/claude-md-improver/SKILL.md",
+      "computedHash": "86016e21bfdd1f37598b36a8f120b5272c012f3942c9efe62ad349aea64bf95c"
+    },
+    "claude-md-revision": {
+      "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
+      "sourceType": "github",
+      "skillPath": "skills/claude-md-revision/SKILL.md",
+      "computedHash": "3b177678209ea41632944fdcb5e30e0c01486f5d90ac22e079344c34b2b16595"
+    },
     "code-review": {
       "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
       "sourceType": "github",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "d606d6daa2fc4de8ba12bb19b73954c2adad630bbf017cf092b6977572d3bb9e"
+      "computedHash": "bf8f0b5603444f673873c7fbbba20f798956073dbbfa5c164720141889a1aae8"
     },
     "codebase-design": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/codebase-design/SKILL.md",
-      "computedHash": "e868702fbf84f4d81317e54ea1af39fcda77ced6f1805978ff1fcc648bd7c667"
+      "computedHash": "7318aca12e15752d395ff8d75e903c52a87f24f10a3f43982803fc82f26dc53a"
     },
     "commit": {
       "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
       "sourceType": "github",
-      "skillPath": "skills/engineering/commit/SKILL.md",
-      "computedHash": "272ee9b1988a980b5c8432cc39b496ca31507f2460fc86889d26d554e72a1ce8"
+      "skillPath": "skills/commit/SKILL.md",
+      "computedHash": "e547dba2f4f4781b015398ecc557d82e3fcab98058c2750c658447286e74de4b"
     },
     "diagnosing-bugs": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/diagnosing-bugs/SKILL.md",
-      "computedHash": "eb6eff6fb77648cd688678892e160be3877eed5415a82c95982de3da5fa292b9"
+      "computedHash": "0506c4abc3d638523a210d4f2cd566660e686fb8f287da4b3954960f27a93e35"
     },
     "domain-modeling": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "computedHash": "0d1c3b16362fdcfd179be0caec805e283f1feccfe96dc2ddf7740a1ba890826e"
+      "computedHash": "1f82fc7770fe04f9bcf16b73b27cf1f2f14d7d0de8f7d3c95a751d8626492cd8"
     },
     "grill-me": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "computedHash": "e088eb549a222921b811c2154f41145696f9ea6738a8f96994fe385ad013b338"
+      "computedHash": "d2e9ef0749019a0e076d382fea7b8f70955b14b6b95e075881663888e8d72432"
     },
     "grill-with-docs": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
-      "computedHash": "f3f651aaab9f507dca3547975d349a0bc2f995106e453152c18454fd0c440f6e"
+      "computedHash": "1e3eefd056f89a10d449ee1f1783eec35b4544df3175668e2a43efed26872527"
     },
     "grilling": {
       "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
       "sourceType": "github",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "computedHash": "30dc55f18c25379e5cf2893587cdf47a6e27519486dae091208f7616db4d836a"
+      "computedHash": "bdc95a59cc26cd3922501337c30ce2ee2741bc86dca51983f515dbf00a911d6b"
     },
     "handoff": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "5f920d32e0665094218e7bf21a053580085d56d4596ce3c4e0a554edfde4f74f"
+      "computedHash": "d5b67eba67a11a5d855fee7e105a396cca5418da5db94333b193a7168a0c7fcf"
     },
     "implement": {
       "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
       "sourceType": "github",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "computedHash": "e72176ab325ce7156ae903e7a5dc5c6d606c7d8861e59171169ac97a0f5f056a"
+      "computedHash": "361644540b2b9d30db6b6bf3c35c0d2335b45034ae3733c5a4f3aabf847c8e12"
+    },
+    "implement-spec": {
+      "source": "mrclrchtr/supi",
+      "commit": "bad3f7f1bc525cb4168c2cb9e27b3e5d4e586051",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md",
+      "computedHash": "3af9347b4bd324cedd3b655b5dc1f14f29f411e75123a456a87a01aeba1f37dd"
     },
     "improve-codebase-architecture": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
-      "computedHash": "f8f97bc16bb15aced0cef1e1e1b8ba0c7a90a2b43db54ac3b17bd33deefe1577"
+      "computedHash": "9e649a15dc3bb88024889487cc0333f138c5998d79acd39759f13bddc4227797"
     },
     "resolving-merge-conflicts": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/resolving-merge-conflicts/SKILL.md",
-      "computedHash": "b7194849e4d4da133ab656da7e8bc3bee17a45bae6f38656398a7c8c87649bbf"
+      "computedHash": "4073965dda73ade873bbec95d5739522b6298ca18b510cb37114d2db3a164d80"
     },
     "setup-matt-pocock-skills": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "computedHash": "f3c37470b9ee816cf71724dfffb8d2bfe9d14bc48fd168af82f3355d8b861b32"
+      "computedHash": "7760316ef6373901286f91e521b4bb92f4c6fe9b9343a1b4437faa7614c34bed"
     },
     "tdd": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/tdd/SKILL.md",
-      "computedHash": "e1cb765695ccc7687da543e80b53f0d271fd48710f091537e83bf8b15daecbd3"
+      "computedHash": "062a967a5a03bbe7bc0d20eb982d479a35d18c42f7639155c1e4c438cfe86ad1"
     },
     "to-spec": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "computedHash": "8e3d3944fce2403ebf2c4e6a787a60e7f00969bcc52af3786d4f8c951522f959"
+      "computedHash": "99e2d89120f24e4ea420e8d5fb48a0aad65cb2553b157b8dc173cba661012a0a"
     },
     "to-tickets": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "computedHash": "ac2d0070c44515d98ff7ee9ab2e5b62c058077750feb216676646c1cd5c07c88"
+      "computedHash": "fc5094245791f0f13589d0e590a3c5fb7dde7f627940b33a578982b3b2d99124"
     },
     "triage": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/triage/SKILL.md",
-      "computedHash": "9734475676d67f817e8b0728514084b7b6e4e2a1430e2c2fefc1f3f584345c3b"
+      "computedHash": "951216984e7921d6d828459c665ae7ff51ebb14c854f2d855c7254719647bcd9"
     },
     "wait-what": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/productivity/wait-what/SKILL.md",
-      "computedHash": "db6dbdc481e8523bf1dd407fe3fad4092580a62c21db4e5cabc778c4349fb782"
+      "computedHash": "d3d166a49be5dfe152b50a7bcb74e312543b13e74263454b8ea59a407a000859"
     },
     "wizard": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/engineering/wizard/SKILL.md",
-      "computedHash": "3f3ff191c64298f219332b0aabba0bbfc9ed04297de73c307c53e13793a7caea"
+      "computedHash": "60b61a2c7f037364c39e7b668226da6b3049261d0613d971ddbdee935c418709"
     },
     "writing-for-agents": {
       "source": "mrclrchtr/supi",
       "sourceType": "github",
       "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "computedHash": "6c0cf6f190ebe8035416b3ac97af6c7ad6187541c574956461eee79ecf5884ed"
+      "computedHash": "0680dbcc0d04f4659eaca67cb02d0e2a00ea608aa398b422655b2d6223e0e0bf"
     }
   }
 }
