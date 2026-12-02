@@ -1,0 +1,92 @@
+amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+
+default_branch = "main"
+fail_fast = true
+
+exclude = List(".terraform", "**/.terraform", ".agents", ".pi", ".codex", "skills-lock.json")
+
+// Fast, read-only checks on staged files. CI (dev-experience.yml, checkov.yml)
+// remains the authoritative full check; `hk check` runs the same checks locally.
+local precommit = new Mapping<String, Step> {
+  ["check-merge-conflict"] = Builtins.check_merge_conflict
+  // Catches keys from generated talosconfig or kubeconfig files.
+  ["detect-private-key"] = Builtins.detect_private_key
+  // Yarn's zero-install cache for commitlint is committed on purpose.
+  ["check-added-large-files"] = (Builtins.check_added_large_files) {
+    exclude = List(".github/commitlint/.yarn/**")
+  }
+  ["terraform-fmt"] = Builtins.terraform
+  // tflint has no hk builtin and cannot lint single files; it takes
+  // well under a second for the whole repository.
+  ["tflint"] {
+    glob = List("**/*.tf", "**/*.tfvars")
+    check = "tflint --recursive"
+    stomp = true
+  }
+  ["shellcheck"] = Builtins.shellcheck
+  // The profile is set in .github/jactionlint.yaml.
+  ["jactionlint"] = Builtins.jactionlint
+}
+
+local commitmsg = new Mapping<String, Step> {
+  // Same rules as commitlint with @commitlint/config-conventional in CI.
+  ["check-conventional-commit"] = Builtins.check_conventional_commit
+}
+
+// Full local run of the CI "IaC Check" job (Terraform engine only).
+local checks = new Mapping<String, Step> {
+  ["terraform-fmt"] {
+    check = "terraform fmt -recursive -check -diff"
+    stomp = true
+  }
+  ["tflint"] {
+    check = "tflint --recursive"
+    stomp = true
+  }
+  ["terraform-validate"] {
+    check = "terraform init -backend=false -input=false -no-color >/dev/null && terraform validate -no-color"
+    stomp = true
+  }
+  ["test-images"] {
+    depends = List("terraform-validate")
+    check = "./tests/images.sh"
+    stomp = true
+  }
+  ["test-configuration"] {
+    depends = List("terraform-validate")
+    check = "./tests/run.sh"
+    stomp = true
+  }
+  ["test-packer"] {
+    check = "python3 tests/packer.py"
+    stomp = true
+  }
+}
+
+hooks {
+  ["pre-commit"] {
+    fix = false
+    stash = "none"
+    stage = false
+    fail_on_fix = true
+    steps = precommit
+  }
+
+  ["commit-msg"] {
+    steps = commitmsg
+  }
+
+  ["check"] {
+    fix = false
+    stash = "none"
+    stage = false
+    steps = checks
+  }
+
+  ["fix"] {
+    fix = true
+    stash = "none"
+    steps = precommit
+  }
+}

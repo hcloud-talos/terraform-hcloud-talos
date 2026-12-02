@@ -4,22 +4,25 @@ Thank you for your interest in contributing to this project!
 
 ## Setup
 
-Before making commits, install the pre-commit hooks:
+Install [mise](https://mise.jdx.dev), then install the pinned tools and the Git hooks:
 
 ```bash
-pre-commit install
-pre-commit install --hook-type commit-msg
+mise install
+mise run hooks
 ```
 
-This installs:
+This installs [hk](https://hk.jdx.dev) hooks (configured in `hk.pkl`):
 
-- **pre-commit hooks**: Terraform formatting, validation, and security checks
+- **pre-commit hook**: Read-only checks of staged files: Terraform formatting, tflint, shellcheck, GitHub Actions
+  linting, merge conflicts, private keys, and large files
 - **commit-msg hook**: Validates commit messages follow conventional commits format
+
+Security scanning with checkov runs in CI.
 
 ## Commit Message Format
 
 All commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification. This is enforced
-by commitlint both locally (pre-commit hook) and in CI (pull requests).
+locally by the commit-msg hook and by commitlint in CI (pull requests).
 
 ### Format
 
@@ -91,14 +94,12 @@ Closes #123
 
 1. Fork the repository
 2. Create a feature branch from `main`
-3. Install pre-commit hooks (see Setup section)
+3. Install the tools and Git hooks (see Setup section)
 4. Make your changes
 5. Run quality checks:
    ```bash
-   terraform fmt -recursive
-   terraform init
-   terraform validate
-   pre-commit run --all-files
+   hk fix     # apply fixes such as terraform fmt
+   hk check   # fmt, tflint, validate, and tests, like CI
    ```
 6. Commit using conventional commit format
 7. Push to your fork

@@ -30,9 +30,13 @@ terraform validate
 # Build Talos images (REQUIRED before first deployment)
 ./_packer/create.sh
 
+# Tools and Git hooks (mise pins all tools in mise.toml)
+mise install
+mise run hooks
+
 # Quality checks
-pre-commit install
-pre-commit run --all-files
+hk check   # fmt, tflint, validate, tests (local CI run)
+hk fix     # apply fixes such as terraform fmt
 
 # Deploy
 terraform plan
@@ -83,9 +87,10 @@ talosctl --talosconfig ./talosconfig --endpoint <public-ip> version
 ## Testing & Quality
 
 ```bash
+hk check                      # everything below
 terraform fmt -recursive -check -diff
 terraform init && terraform validate
-pre-commit run --all-files
+./tests/images.sh && ./tests/run.sh && python3 tests/packer.py
 ```
 
 ### Testing Directory (.demo/)
@@ -97,11 +102,10 @@ The `.demo/` directory contains a test deployment configuration that:
 - Has `.gitignore` set to exclude all generated files
 - Provides a working example of module usage
 
-### Pre-commit Hooks
-- terraform_fmt
-- terraform_docs
-- terraform_tflint
-- terraform_checkov
+### Git Hooks (hk, configured in `hk.pkl`)
+- pre-commit (read-only, staged files): merge conflicts, private keys, large files, terraform fmt, tflint, shellcheck, jactionlint
+- commit-msg: conventional commits
+- checkov runs only in CI (`checkov.yml`)
 
 ## Important Notes
 

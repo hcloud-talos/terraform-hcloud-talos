@@ -1,0 +1,3 @@
+# Only the correctness rules that actionlint checks; the default profile adds
+# opinionated rules the existing workflows do not follow yet.
+profile: correctness
