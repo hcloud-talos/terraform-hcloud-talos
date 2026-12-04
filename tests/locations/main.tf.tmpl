@@ -1,0 +1,74 @@
+terraform {
+  required_version = ">= 1.10.0"
+  required_providers {
+    hcloud = {
+      source  = "hetznercloud/hcloud"
+      version = ">= 1.70.2"
+    }
+    tls = {
+      source  = "hashicorp/tls"
+      version = ">= 4.4.2"
+    }
+    talos = {
+      source  = "siderolabs/talos"
+      version = "~> 0.12.0"
+    }
+  }
+}
+
+variable "location_name" {
+  type = string
+}
+
+# Fixed metadata avoids mocking the provider's nested location list.
+# Location discovery is outside this fixture; placement and validation use real production resources.
+locals {
+  location_network_zones = {
+    fsn1 = "eu-central"
+    nbg1 = "eu-central"
+    hel1 = "eu-central"
+    ash  = "us-east"
+    hil  = "us-west"
+    sin  = "ap-southeast"
+  }
+
+  x86_image_id = "123456"
+  arm_image_id = "234567"
+  x86_iso_id   = null
+  arm_iso_id   = null
+  firewall_id  = "123"
+}
+
+data "hcloud_location" "selected" {
+  name = var.location_name
+}
+
+resource "hcloud_placement_group" "control_plane" {
+  name = "control-plane"
+  type = "spread"
+}
+
+resource "hcloud_placement_group" "worker" {
+  name = "worker"
+  type = "spread"
+}
+
+resource "talos_machine_secrets" "this" {
+  talos_version = var.talos_version
+}
+
+data "talos_machine_configuration" "control_plane" {
+  for_each         = { for node in local.control_planes : node.name => node }
+  cluster_name     = var.cluster_name
+  cluster_endpoint = "https://kube.example.test:6443"
+  machine_type     = "controlplane"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+}
+
+data "talos_machine_configuration" "worker" {
+  for_each         = { for node in local.workers : node.name => node }
+  cluster_name     = var.cluster_name
+  cluster_endpoint = "https://kube.example.test:6443"
+  machine_type     = "worker"
+  machine_secrets  = talos_machine_secrets.this.machine_secrets
+}

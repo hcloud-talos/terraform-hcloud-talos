@@ -1,8 +1,9 @@
 variable "location_name" {
   type        = string
   description = <<EOF
-    The name of the location where the cluster will be created.
-    This is used to determine the region and zone of the cluster and network.
+    The default physical location for nodes and their primary IPs.
+    This also selects the shared subnet network zone and Floating IP home location.
+    Individual nodes can override this with location in the same network zone.
     Possible values: fsn1, nbg1, hel1, ash, hil, sin
   EOF
   validation {
@@ -12,6 +13,12 @@ variable "location_name" {
 }
 
 data "hcloud_locations" "all" {}
+
+locals {
+  location_network_zones = {
+    for location in data.hcloud_locations.all.locations : location.name => location.network_zone
+  }
+}
 
 data "hcloud_location" "selected" {
   name = var.location_name
