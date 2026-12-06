@@ -5,7 +5,7 @@ tflint = "0.66.0"
 talosctl = "1.14.7"
 packer = "1.16.3"
 shellcheck = "0.11.0"
-jactionlint = "2.7.0"
+jactionlint = "v2.7.1"
 
 [tasks.hooks]
 description = "Install Git hooks (via hk, using mise)"
