@@ -30,7 +30,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@commitlint/cli", "npm:21.3.0"],\
           ["@commitlint/config-conventional", "npm:21.3.0"],\
-          ["prettier", "npm:3.10.1"],\
+          ["prettier", "npm:3.10.2"],\
           ["root-workspace-0b6124", "workspace:."]\
         ],\
         "linkType": "SOFT"\
@@ -736,10 +736,10 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["prettier", [\
-      ["npm:3.10.1", {\
-        "packageLocation": "./.yarn/unplugged/prettier-npm-3.10.1-7f639b023c/node_modules/prettier/",\
+      ["npm:3.10.2", {\
+        "packageLocation": "./.yarn/unplugged/prettier-npm-3.10.2-68d4e49a1f/node_modules/prettier/",\
         "packageDependencies": [\
-          ["prettier", "npm:3.10.1"]\
+          ["prettier", "npm:3.10.2"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -784,7 +784,7 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["@commitlint/cli", "npm:21.3.0"],\
           ["@commitlint/config-conventional", "npm:21.3.0"],\
-          ["prettier", "npm:3.10.1"],\
+          ["prettier", "npm:3.10.2"],\
           ["root-workspace-0b6124", "workspace:."]\
         ],\
         "linkType": "SOFT"\
