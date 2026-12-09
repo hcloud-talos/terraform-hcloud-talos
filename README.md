@@ -391,6 +391,24 @@ module "talos" {
 }
 ```
 
+### Per-node Physical Locations
+
+Set the optional `location` field in `control_plane_nodes` or `worker_nodes` to
+specify the Hetzner location for each node and its primary IPs. Omitted or `null`
+values use the global `location_name`. All locations must share its Hetzner network
+zone; for example, `fsn1`, `nbg1`, and `hel1` are in `eu-central`.
+
+```hcl
+location_name = "fsn1"
+
+control_plane_nodes = [{ id = 1, type = "cx23", location = "nbg1" }]
+worker_nodes        = [{ id = 1, type = "cx23", location = "hel1" }]
+```
+
+> [!WARNING]
+> Changing an existing node's effective location replaces its VM and primary IPs.
+> Review the plan and control-plane quorum before applying; this is not a rolling migration.
+
 ### Endpoint Configuration Examples
 
 These snippets show only the endpoint- and access-related settings. Combine them with the required module inputs from the examples above.

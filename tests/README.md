@@ -29,6 +29,20 @@ The tests also cover legacy scalar inputs, disabled lookup and ISO attachment,
 invalid IDs, and conflicting source inputs. Temporary configuration and state
 are removed when the runner exits.
 
+## Node locations and primary IPs
+
+Run from the repository root:
+
+```sh
+./tests/locations.sh
+IAC_CLI=tofu ./tests/locations.sh
+```
+
+Plan-only tests cover location defaults, node and primary IP placement, and
+invalid or cross-zone values. Providers are mocked with fixed metadata; no
+credentials or cloud resources are required. Location discovery is not tested.
+Requirements match the image tests, plus the TLS and Talos providers.
+
 ## Configuration and versions
 
 Run from the repository root:

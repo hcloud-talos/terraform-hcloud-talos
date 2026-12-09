@@ -73,7 +73,7 @@ data "hcloud_floating_ip" "control_plane_ipv4" {
 resource "hcloud_primary_ip" "control_plane_ipv4" {
   count       = var.disable_public_ipv4 ? 0 : local.control_plane_count
   name        = "${local.cluster_prefix}control-plane-${count.index + 1}-ipv4"
-  location    = data.hcloud_location.selected.name
+  location    = local.control_plane_nodes_by_id[count.index + 1].location
   type        = "ipv4"
   auto_delete = false
   labels = {
@@ -85,7 +85,7 @@ resource "hcloud_primary_ip" "control_plane_ipv4" {
 resource "hcloud_primary_ip" "control_plane_ipv6" {
   count       = var.enable_ipv6 ? local.control_plane_count : 0
   name        = "${local.cluster_prefix}control-plane-${count.index + 1}-ipv6"
-  location    = data.hcloud_location.selected.name
+  location    = local.control_plane_nodes_by_id[count.index + 1].location
   type        = "ipv6"
   auto_delete = false
   labels = {
@@ -97,7 +97,7 @@ resource "hcloud_primary_ip" "control_plane_ipv6" {
 resource "hcloud_primary_ip" "worker_ipv4" {
   count       = var.disable_public_ipv4 ? 0 : local.worker_count
   name        = "${local.cluster_prefix}worker-${count.index + 1}-ipv4"
-  location    = data.hcloud_location.selected.name
+  location    = local.worker_nodes_by_id[count.index + 1].location
   type        = "ipv4"
   auto_delete = false
   labels = {
@@ -109,7 +109,7 @@ resource "hcloud_primary_ip" "worker_ipv4" {
 resource "hcloud_primary_ip" "worker_ipv6" {
   count       = var.enable_ipv6 ? local.worker_count : 0
   name        = "${local.cluster_prefix}worker-${count.index + 1}-ipv6"
-  location    = data.hcloud_location.selected.name
+  location    = local.worker_nodes_by_id[count.index + 1].location
   type        = "ipv6"
   auto_delete = false
   labels = {
