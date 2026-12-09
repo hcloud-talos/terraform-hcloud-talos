@@ -2,7 +2,7 @@
 hk = "2.15.0"
 terraform = "1.17.3"
 tflint = "0.66.0"
-talosctl = "1.14.7"
+talosctl = "1.14.8"
 packer = "1.16.3"
 shellcheck = "0.11.0"
 jactionlint = "v2.7.1"
