@@ -2,7 +2,7 @@
 packer {
   required_plugins {
     hcloud = {
-      version = "v1.8.2"
+      version = "v1.9.0"
       source  = "github.com/hetznercloud/hcloud"
     }
   }
