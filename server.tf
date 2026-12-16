@@ -4,14 +4,23 @@ locals {
   control_plane_count = length(var.control_plane_nodes)
   worker_count        = length(var.worker_nodes)
 
-  control_plane_nodes_by_id = { for node in var.control_plane_nodes : node.id => node }
-  worker_nodes_by_id        = { for node in var.worker_nodes : node.id => node }
+  control_plane_nodes_by_id = {
+    for node in var.control_plane_nodes : node.id => merge(node, {
+      location = node.location == null ? var.location_name : node.location
+    })
+  }
+  worker_nodes_by_id = {
+    for node in var.worker_nodes : node.id => merge(node, {
+      location = node.location == null ? var.location_name : node.location
+    })
+  }
 
   control_planes = [
     for i in range(1, local.control_plane_count + 1) : {
       index       = i - 1
       name        = "${local.cluster_prefix}control-plane-${i}"
       server_type = local.control_plane_nodes_by_id[i].type
+      location    = local.control_plane_nodes_by_id[i].location
       image_id = (
         substr(local.control_plane_nodes_by_id[i].type, 0, 3) == "cax" ?
         local.arm_image_id :
@@ -36,6 +45,7 @@ locals {
       index       = i - 1
       name        = "${local.cluster_prefix}worker-${i}"
       server_type = local.worker_nodes_by_id[i].type
+      location    = local.worker_nodes_by_id[i].location
       image_id = (
         substr(local.worker_nodes_by_id[i].type, 0, 3) == "cax" ?
         local.arm_image_id :
@@ -71,7 +81,7 @@ resource "hcloud_ssh_key" "this" {
 
 resource "hcloud_server" "control_planes" {
   for_each           = { for control_plane in local.control_planes : control_plane.name => control_plane }
-  location           = data.hcloud_location.selected.name
+  location           = each.value.location
   name               = each.value.name
   image              = each.value.image_id
   iso                = each.value.iso_id
@@ -109,6 +119,10 @@ resource "hcloud_server" "control_planes" {
   ]
 
   lifecycle {
+    precondition {
+      condition     = contains(local.allowed_locations, each.value.location)
+      error_message = "Location for ${each.key} must be in the same network zone as ${var.location_name}. Valid locations: ${join(", ", local.allowed_locations)}."
+    }
     ignore_changes = [
       user_data,
       image,
@@ -120,7 +134,7 @@ resource "hcloud_server" "control_planes" {
 
 resource "hcloud_server" "workers" {
   for_each           = { for worker in local.workers : worker.name => worker }
-  location           = data.hcloud_location.selected.name
+  location           = each.value.location
   name               = each.value.name
   image              = each.value.image_id
   iso                = each.value.iso_id
@@ -158,6 +172,10 @@ resource "hcloud_server" "workers" {
   ]
 
   lifecycle {
+    precondition {
+      condition     = contains(local.allowed_locations, each.value.location)
+      error_message = "Location for ${each.key} must be in the same network zone as ${var.location_name}. Valid locations: ${join(", ", local.allowed_locations)}."
+    }
     ignore_changes = [
       user_data,
       image,
