@@ -381,9 +381,10 @@ variable "ssh_public_key" {
 
 variable "control_plane_nodes" {
   type = list(object({
-    id     = number
-    type   = string
-    labels = optional(map(string), {})
+    id       = number
+    type     = string
+    location = optional(string)
+    labels   = optional(map(string), {})
     taints = optional(list(object({
       key    = string
       value  = string
@@ -398,8 +399,11 @@ variable "control_plane_nodes" {
 
     - id: Stable node id starting at 1 (used for naming and IP allocation).
     - type: Server type (cpx11, cpx12, cpx21, cpx22, cpx31, cpx32, cpx41, cpx42, cpx51, cpx52, cpx62, cax11, cax21, cax31, cax41, ccx13, ccx23, ccx33, ccx43, ccx53, ccx63, cx22, cx23, cx32, cx33, cx42, cx43, cx52, cx53)
+    - location: Optional physical location for the node and its primary IPs. Omitted or null uses the global location_name. Must use the same Hetzner network zone.
     - labels: Map of Kubernetes labels to apply to this node (default: {})
     - taints: List of Kubernetes taints to apply to this node (default: [])
+
+    Changing an existing node's physical location replaces its VM and primary IPs; this is not a rolling migration.
   EOF
   validation {
     condition     = length(var.control_plane_nodes) % 2 == 1 && length(var.control_plane_nodes) <= 5
@@ -452,9 +456,10 @@ variable "control_plane_allow_schedule" {
 
 variable "worker_nodes" {
   type = list(object({
-    id     = number
-    type   = string
-    labels = optional(map(string), {})
+    id       = number
+    type     = string
+    location = optional(string)
+    labels   = optional(map(string), {})
     taints = optional(list(object({
       key    = string
       value  = string
@@ -469,8 +474,11 @@ variable "worker_nodes" {
 
     - id: Stable node id starting at 1 (used for naming and IP allocation).
     - type: Server type (cpx11, cpx12, cpx21, cpx22, cpx31, cpx32, cpx41, cpx42, cpx51, cpx52, cpx62, cax11, cax21, cax31, cax41, ccx13, ccx23, ccx33, ccx43, ccx53, ccx63, cx22, cx23, cx32, cx33, cx42, cx43, cx52, cx53)
+    - location: Optional physical location for the node and its primary IPs. Omitted or null uses the global location_name. Must use the same Hetzner network zone.
     - labels: Map of Kubernetes labels to apply to this node (default: {})
     - taints: List of Kubernetes taints to apply to this node (default: [])
+
+    Changing an existing node's physical location replaces its VM and primary IPs; this is not a rolling migration.
     
     Example:
     worker_nodes = [
