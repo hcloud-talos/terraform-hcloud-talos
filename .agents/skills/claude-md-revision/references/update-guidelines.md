@@ -71,9 +71,9 @@ Assume `code_orientation` is used heavily. Distinguish first-turn context from r
 
 | Surface | What It Provides | When |
 |---------|------------------|------|
-| `supi-code-intelligence` overview | Every discovered module's name, description, selected manifest entrypoints, manifest-declared dependency arrows, and detected languages | Hidden message on the first `before_agent_start` |
-| Workspace `code_orientation` | Root manifest, package names and paths, manifest-declared relationships, direct root files/directories | Routine on demand |
-| Directory/file `code_orientation` | Applicable instruction files, direct entries, package manifest/dependency facts, and file outline/import/export observations | Routine on demand for trusted focused paths |
+| `supi-code-intelligence` overview | Topology only: root, project names and paths, file and directory entry counts, nested project declarations. No declared descriptions, entrypoints, dependencies, or languages | Hidden message on the first `before_agent_start` |
+| Workspace `code_orientation` | Root manifest, package names and paths, declared descriptions within the output budget, manifest-declared relationships, direct root files/directories | Routine on demand |
+| Directory/file `code_orientation` | Applicable instruction files, direct entries, the package's declared description and manifest/dependency facts, and file outline/import/export observations | Routine on demand for trusted focused paths |
 | Native Pi context | Context files from the cwd and ancestor chain | Session startup/system prompt |
 
 **Implication:** Instruction files should preserve only information that these surfaces cannot generate:
@@ -81,6 +81,7 @@ Assume `code_orientation` is used heavily. Distinguish first-turn context from r
 - Ownership, boundaries, initialization/data flow, and exceptions
 - Cross-package conventions and decisions
 - Gotchas and human-curated "start here" guidance with reasoning
+- First-turn package purposes: a short root list, one line per package (name and purpose, ownership, or boundary; no paths). The Overview shows no descriptions, so this is their intended home, even where a line restates the manifest description. Package-specific files do not restate their own purpose; focused Orientation shows it
 
 For a repo-wide check, run workspace Orientation first. For a targeted change, focus each target file's directory and relevant child paths first. Use workspace Orientation only when the edit checks repo-wide facts. Increase `maxResults` or use narrower repeated focuses when necessary. Compare instruction content with the non-instruction sections of those results; the file's appearance inside Orientation is delivery, not duplication by itself.
 
@@ -104,7 +105,7 @@ Remove:
 ### 2. SuPi-Provided Static Facts (Non-Negotiable)
 
 These sections MUST be removed unless they add ownership, flow, boundary, exception, or rationale:
-- Package/module tables already present in the complete first-turn overview
+- Package/module tables of names and paths already present in the first-turn topology overview
 - Package paths, manifest declarations, dependency lists, and relationships reported by Orientation
 - Direct file/directory inventories and static project trees reproducible through repeated focused Orientation
 - Source-symbol inventories reported by file Orientation
@@ -220,11 +221,15 @@ In addition to the existing guidelines, avoid these when SuPi is active:
 ```markdown
 Bad:
 ## Packages
-| Package | Description | Path |
-|---------|-------------|------|
-| `api` | REST API | `packages/api/` |
+| Package | Path |
+|---------|------|
+| `api` | `packages/api/` |
 
-Better: Skip entirely, or if relationships are non-obvious:
+Better: State purposes without paths, if names do not make them obvious:
+## Packages
+- `api` — public REST gateway; owns auth and request validation
+
+And if relationships are non-obvious:
 ## Cross-Package Patterns
 The `api` package must be initialized before `worker` due to shared DB migrations.
 ```

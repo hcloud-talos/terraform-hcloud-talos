@@ -28,13 +28,13 @@ Identify what context would have helped this session go smoother. Scan the conve
 - One-off fixes unlikely to recur ("fixed typo on line 42")
 - Routine/easy-to-find commands: `npm install`, `npm test`, `npm run build` — these are in package.json or README and don't earn their place in the context window
 - Verbose explanations — one line per concept; link to docs for detail
-- Static facts SuPi already provides on the first turn or through routine `code_orientation`: package/module tables, manifest dependency graphs, project trees, direct directory inventories, and package manifest declarations
+- Static facts SuPi already provides on the first turn or through routine `code_orientation`: package names and paths, manifest dependency graphs, project trees, direct directory inventories, and package manifest declarations. The first turn shows topology only; package purposes (declared descriptions) reach the model only through focused `code_orientation`, so a short package-purpose list in the root file is not redundant
 
 Filter ruthlessly. Every token must earn its place in the instruction file — if content doesn't save future sessions more time than it costs to read, remove it.
 
 **Before adding, consider removing.** Scan the file for content that MUST be removed or compressed. Never skip removals because of edit churn—a one-time edit that saves tokens on every relevant load pays for itself quickly:
 - Routine command listings that are trivially discoverable from `package.json` — MUST remove (~50–200 tokens saved per session)
-- Sections that duplicate the complete first-turn module overview or facts available through routine `code_orientation` (package tables/paths, manifest dependency graphs, static project trees, direct directory listings, manifest declarations) — MUST remove unless they add ownership, flow, boundary, exception, or rationale
+- Sections that duplicate the first-turn topology or facts available through routine `code_orientation` (package name/path tables, manifest dependency graphs, static project trees, direct directory listings, manifest declarations) — MUST remove unless they add ownership, flow, boundary, exception, or rationale. Keep a short root package-purpose list, without paths
 - Verbose explanations where a one-liner suffices — compress (~20–100 tokens saved)
 - Stale commands, paths, or architecture descriptions that no longer match the codebase — remove
 

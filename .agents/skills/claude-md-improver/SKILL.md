@@ -22,9 +22,9 @@ Audit, evaluate, and improve CLAUDE.md files across a codebase to ensure Pi has 
 
 | Source identifier | What to look for | Typical content |
 |-------------------|------------------|-----------------|
-| `supi-code-intelligence` overview | Hidden first-turn project overview | Every discovered module's name, description, selected manifest entrypoints, manifest-declared dependency arrows, detected languages |
-| `code_orientation` workspace focus | Workspace Orientation | Root manifest, package names and paths, manifest-declared package relationships, direct root files and directories |
-| `code_orientation` directory/file focus | Focused Orientation | Applicable instruction files, direct directory entries, package manifest/dependency facts, file outline/import/export observations |
+| `supi-code-intelligence` overview | Hidden first-turn Workspace Overview | Topology only: root, project names and paths, file and directory entry counts, nested project declarations. No declared descriptions, entrypoints, dependencies, or languages |
+| `code_orientation` workspace focus | Workspace Orientation | Root manifest, package names and paths, declared descriptions within the output budget, manifest-declared package relationships, direct root files and directories |
+| `code_orientation` directory/file focus | Focused Orientation | Applicable instruction files, direct directory entries, the package's declared description and manifest/dependency facts, file outline/import/export observations |
 | `native-pi` | Root/ancestor CLAUDE.md or AGENTS.md loaded into the system prompt | Project-wide instructions from the cwd chain |
 | Other extensions | `<extension-context source="...">` blocks | Any other extension-delivered context |
 
@@ -32,9 +32,9 @@ Audit, evaluate, and improve CLAUDE.md files across a codebase to ensure Pi has 
 
 | Source | Content Category | Already Covers | Scope |
 |--------|------------------|----------------|-------|
-| `supi-code-intelligence` overview | Complete discovered module graph | Module names, descriptions, entrypoints, dependency relationships, languages | **Root-level / first turn** |
-| `code_orientation` | Workspace facts | Package paths, manifests, dependency relationships, direct root entries | **Root-level / on demand** |
-| `code_orientation` | Directory and file facts | Direct entries, package declarations/dependencies, outlines/imports/exports | **Package-specific / on demand** |
+| `supi-code-intelligence` overview | Project topology | Project names and paths, file and directory entry counts | **Root-level / first turn** |
+| `code_orientation` | Workspace facts | Package paths, manifests, declared descriptions, dependency relationships, direct root entries | **Root-level / on demand** |
+| `code_orientation` | Directory and file facts | Direct entries, package descriptions/declarations/dependencies, outlines/imports/exports | **Package-specific / on demand** |
 | `code_orientation` | Instruction-file surfacing | Configured `CLAUDE.md`/`AGENTS.md` files for trusted directory focus, in full within the tool output limit (about 50 KB for all files) | **Package-specific / on demand** |
 | `native-pi` | Root instructions | Context files in the cwd/ancestor chain | **Root-level / first turn** |
 
@@ -43,12 +43,13 @@ Add rows for other visible sources. Do not treat an instruction file as redundan
 **Step 3 — Classify redundancy risk by scope.** Assume heavy Orientation use:
 
 - **Root-level high risk** (do NOT recommend for root `./CLAUDE.md`):
-  - Package/module inventories, descriptions, entrypoint tables, and manifest dependency graphs
+  - Package/module inventories of names and paths, entrypoint tables, and manifest dependency graphs
   - Package paths, static project-layout trees, and direct file/directory inventories
   - High-level architecture that adds no ownership, boundary, flow, exception, or rationale
 
 - **Package-specific high risk** (do NOT recommend for that package's instruction file):
   - Direct file/subdirectory listings
+  - The package's own purpose or declared description, which focused Orientation shows
   - Package manifest declarations, dependency lists, and manifest-derived relationships
   - Source-symbol inventories that file Orientation exposes without additional reasoning
 
@@ -57,6 +58,7 @@ Add rows for other visible sources. Do not treat an instruction file as redundan
   - Gotchas, failure modes, and ordering constraints
   - Ownership, boundaries, initialization/data flow, and exceptions not derivable from manifests
   - Curated "start here" guidance with reasoning
+  - A short package-purpose list in the root file (one line per package: name and purpose, ownership, or boundary; no paths). The first-turn Overview shows no descriptions, so this list is the intended home for first-turn package purposes, even where a line restates the manifest description
   - Cross-package conventions and project-specific decisions
 
 **Step 4 — Output the baseline.** Produce this structured overview before Phase 2:
@@ -198,7 +200,7 @@ After outputting the quality report, ask user for confirmation before updating.
 
 1. **Remove or compress unnecessary content first** — Before adding anything, flag sections that MUST be removed or tightened. Never skip removals because of edit churn—a one-time edit that saves tokens on every relevant load pays for itself quickly.
    - Routine command listings (`npm install`, `npm test`, `npm run build`) — remove; they're in package.json
-   - Package/module inventories that duplicate the complete first-turn overview — MUST be removed
+   - Package/module name/path tables and trees that duplicate the first-turn topology — MUST be removed; keep or compress a root package-purpose list instead
    - Package paths, project trees, manifest facts, and dependency listings available through routine `code_orientation` use — MUST be removed unless they add ownership, flow, boundary, exception, or rationale
    - Verbose explanations where a one-liner suffices — compress
    - Stale or outdated commands, file references, or architecture descriptions — remove

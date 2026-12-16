@@ -19,7 +19,7 @@
 
 ### 2. Architecture Clarity (15 points)
 
-Score human architectural meaning, not inventories available from the complete first-turn overview or routine `code_orientation`.
+Score human architectural meaning, not inventories available from the first-turn topology overview or routine `code_orientation`.
 
 **15 points**: Ownership, boundaries, initialization/data flow, important entry paths, and exceptions are clear where relevant
 
@@ -89,7 +89,7 @@ Score human architectural meaning, not inventories available from the complete f
 
 ### 7. SuPi Context Overlap (10 points)
 
-Score after comparing the file with the complete first-turn code-intelligence overview, native Pi context, and workspace/directory/file Orientation. Assume `code_orientation` is used repeatedly with adequate `maxResults` or narrower focuses.
+Score after comparing the file with the first-turn code-intelligence overview (topology only: names, paths, counts), native Pi context, and workspace/directory/file Orientation. Assume `code_orientation` is used repeatedly with adequate `maxResults` or narrower focuses.
 
 **10 points**: Almost no overlap; mentions of discoverable files/packages carry human-only reasoning.
 
@@ -99,11 +99,11 @@ Score after comparing the file with the complete first-turn code-intelligence ov
 
 **0 points**: Large sections are generated inventories with no human-only meaning.
 
-**Package-specific files:** Compare the file's contents with the non-instruction sections returned by focused Orientation. Do not penalize the file merely because Orientation surfaces it; that is the delivery mechanism. Score only whether its contents duplicate direct entries, package manifest facts, dependencies, or source observations.
+**Package-specific files:** Compare the file's contents with the non-instruction sections returned by focused Orientation. Do not penalize the file merely because Orientation surfaces it; that is the delivery mechanism. Score only whether its contents duplicate direct entries, the package's declared description, package manifest facts, dependencies, or source observations.
 
-**What is NOT overlap:** Gotchas; non-obvious commands/workflows; ownership and boundary rules; initialization/data flow; project-specific exceptions; and curated navigation with reasoning.
+**What is NOT overlap:** Gotchas; non-obvious commands/workflows; ownership and boundary rules; initialization/data flow; project-specific exceptions; curated navigation with reasoning; and a short package-purpose list in the root file (no paths), even where it restates manifest descriptions, because the first-turn overview shows none.
 
-**What IS overlap:** Module/package tables; package paths; direct file/directory listings; manifest entrypoint/dependency tables; source-symbol inventories; static trees reproducible through repeated Orientation; and architecture prose that adds no meaning beyond those facts.
+**What IS overlap:** Module/package tables of names and paths; package paths; direct file/directory listings; manifest entrypoint/dependency tables; source-symbol inventories; static trees reproducible through repeated Orientation; and architecture prose that adds no meaning beyond those facts.
 
 ## Assessment Process
 

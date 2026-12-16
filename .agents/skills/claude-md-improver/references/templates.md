@@ -227,7 +227,7 @@ For packages within a monorepo or distinct modules.
 - <cross-tool workflow or hook behavior>
 ```
 
-> ⚠️ **When SuPi is active:** The complete discovered module list is already visible in the first-turn code-intelligence overview; package paths and manifest facts are routine `code_orientation` output. Omit the table and preserve only human guidance.
+> ⚠️ **When SuPi is active:** Package names and paths are already visible in the first-turn code-intelligence overview; manifest facts are routine `code_orientation` output. Omit name/path tables; keep only a short package-purpose list (no paths) and human guidance.
 
 ---
 
@@ -244,6 +244,10 @@ For projects using SuPi extensions (`code-intelligence`, `claude-md`). Assumes h
 
 - <where to begin for the most common task>
 - <entry point or file to read first>
+
+## Packages (optional)
+
+- `<package>` — <purpose, ownership, or boundary; omit when names make it obvious>
 
 ## Non-Obvious Commands & Workflows
 
@@ -267,7 +271,7 @@ For projects using SuPi extensions (`code-intelligence`, `claude-md`). Assumes h
 ```
 
 **What's intentionally absent:**
-- `## Modules` / `## Packages` — the complete first-turn overview and workspace Orientation cover them
+- Module/package tables with paths — the first-turn topology overview and workspace Orientation cover them; `## Packages` lists purposes only, because the overview shows no descriptions
 - Static `## Project structure` / `## Architecture` trees — repeated focused Orientation covers them
 - `## Dependencies` table — workspace/package Orientation reports manifest-declared relationships
 - Routine `## Commands` listing `npm install`/`npm test`/`npm run build` — those are in `package.json`
