@@ -1,5 +1,5 @@
 [tools]
-hk = "2.17.0"
+hk = "2.18.0"
 terraform = "1.17.3"
 tflint = "0.66.0"
 talosctl = "1.14.8"
